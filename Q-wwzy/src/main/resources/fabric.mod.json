@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "pvpvisual",
+  "version": "1.0.0",
+  "name": "PvP Visual",
+  "environment": "client",
+  "entrypoints": { "client": ["pvpvisual.PvpVisual"] },
+  "mixins": ["pvpvisual.mixins.json"],
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.4", "fabric-api": "*" }
+}

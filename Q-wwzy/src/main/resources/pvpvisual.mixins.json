@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "pvpvisual.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["HandMixin", "WorldMixin", "FogMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
