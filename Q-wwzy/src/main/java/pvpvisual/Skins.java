@@ -155,7 +155,7 @@ public class Skins {
                 Files.writeString(model, "{\"parent\":\"minecraft:item/generated\","
                         + "\"textures\":{\"layer0\":\"minecraft:item/enchanted_golden_apple\"}}");
             }
-            mc.getResourcePackManager().reload();
+            // mc.getResourcePackManager().reload();
             mc.getResourcePackManager().enable("file/PvPVisual");
             if (!mc.options.resourcePacks.contains("file/PvPVisual")) mc.options.resourcePacks.add("file/PvPVisual");
             mc.options.write();
