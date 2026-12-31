@@ -10,16 +10,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Inspect repo layout
+        run: |
+          pwd
+          find . -maxdepth 4 -not -path '*/.*' | sort
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: 8.10.2
-      - run: pwd && ls -la
-      - run: gradle build --no-configuration-cache
+
+      - name: Build Fabric mod
+        run: |
+          DIR=$(dirname "$(find . -maxdepth 4 -name 'build.gradle' -o -name 'build.gradle.kts' | head -n 1)")
+          if [ -z "$DIR" ]; then
+            echo "ERROR: build.gradle not found"
+            exit 1
+          fi
+          echo "Using Gradle project dir: $DIR"
+          cd "$DIR"
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew build --stacktrace --no-daemon
+          else
+            gradle build --stacktrace --no-daemon
+          fi
+
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: mod-jar
-          path: build/libs/*.jar
+          path: "**/build/libs/*.jar"
